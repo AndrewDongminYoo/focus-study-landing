@@ -15,11 +15,13 @@ export const NAV_LINKS = [
   { href: "#contact", label: "문의" },
 ] as const
 
-// The app's onboarding says "데이터는 기기에만 저장돼요", which backs the last line.
+// The last two lines follow the App Store promotional text of 1.1.0: from that
+// version crash and problem reports leave the device, so "서버 없이" and
+// "내 iPhone 안에서만" no longer hold; the chosen apps and usage still stay.
 export const PROMISES: { icon: LucideIcon; text: string }[] = [
   { icon: LockKeyhole, text: "내가 고른 앱과 웹사이트만" },
-  { icon: ShieldCheck, text: "계정 없이, 서버 없이" },
-  { icon: Smartphone, text: "내 iPhone 안에서만" },
+  { icon: ShieldCheck, text: "계정 없이" },
+  { icon: Smartphone, text: "고른 앱과 사용량은 iPhone에만" },
 ]
 
 export type Step = { title: string; description: string }
