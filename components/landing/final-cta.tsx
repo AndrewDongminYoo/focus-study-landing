@@ -1,8 +1,8 @@
-import { Bell } from "lucide-react"
+import { Download } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { Button } from "@/components/ui/button"
-import { NOTIFY_HREF } from "@/lib/site"
+import { APP_STORE_HREF } from "@/lib/site"
 
 export function FinalCta() {
   return (
@@ -15,16 +15,16 @@ export function FinalCta() {
         id="notify-title"
         className="text-3xl font-semibold tracking-tight text-balance md:text-4xl"
       >
-        출시되면 가장 먼저 알려 드릴게요.
+        오늘의 집중부터 시작해요.
       </h2>
       <p className="max-w-md leading-relaxed text-pretty text-muted-foreground">
-        버튼을 누르면 메일 앱이 열려요. 그대로 보내면 출시할 때 메일로 알려
-        드릴게요.
+        매일 제한은 무료예요. 집중 타이머와 기록은 3일 동안 무료로 써 보고,
+        평생권으로 계속 쓸 수 있어요.
       </p>
       <Button asChild size="lg" className="h-12 px-6 text-base">
-        <a href={NOTIFY_HREF}>
-          <Bell />
-          출시 알림 받기
+        <a href={APP_STORE_HREF}>
+          <Download />
+          App Store에서 받기
         </a>
       </Button>
     </section>

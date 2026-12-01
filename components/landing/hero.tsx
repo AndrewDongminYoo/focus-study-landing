@@ -1,10 +1,10 @@
-import { ArrowDown, Bell } from "lucide-react"
+import { ArrowDown, Download } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { PhoneFrame } from "@/components/landing/phone-frame"
 import { TimerScreen } from "@/components/landing/phone-screens"
 import { Button } from "@/components/ui/button"
-import { NOTIFY_HREF } from "@/lib/site"
+import { APP_STORE_HREF } from "@/lib/site"
 
 export function Hero() {
   return (
@@ -24,9 +24,9 @@ export function Hero() {
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
           <Button asChild size="lg" className="h-12 px-6 text-base">
-            <a href={NOTIFY_HREF}>
-              <Bell />
-              출시 알림 받기
+            <a href={APP_STORE_HREF}>
+              <Download />
+              App Store에서 받기
             </a>
           </Button>
           <a
@@ -37,17 +37,9 @@ export function Hero() {
             <ArrowDown className="size-4" />
           </a>
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-          <span
-            aria-disabled="true"
-            className="inline-flex cursor-default items-center gap-2 rounded-lg border border-border px-3 py-1.5 select-none"
-          >
-            <span className="font-semibold text-foreground/70">App Store</span>
-            <span aria-hidden className="h-3 w-px bg-border" />
-            <span>곧 출시</span>
-          </span>
-          <span>iOS 17 이상 · iPhone 전용</span>
-        </div>
+        <p className="text-sm text-muted-foreground">
+          iOS 17 이상 · iPhone 전용 · 매일 제한은 무료
+        </p>
       </div>
       <PhoneFrame
         label="온:공 집중 화면 예시: 남은 시간 18분 42초, 쉬기와 집중 종료 버튼"

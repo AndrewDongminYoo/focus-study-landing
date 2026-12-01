@@ -2,6 +2,7 @@
 
 Audience & goal: Korean middle school, high school and university students whose study is interrupted by their phone.
 They must understand what the app blocks and what it does not block, and leave with the intent to be notified at launch (pre-release; the only action is a `mailto:` "출시 알림 받기").
+Revised on 2026-12-01, after the release of 1.0.0: the only action is a link to the Korea App Store page (`APP_STORE_HREF` in `lib/site.ts`): "App Store에서 받기" in the hero and the final CTA, "앱 받기" in the header, each a `Button` with a `Download` icon, not Apple's badge artwork.
 
 Tone: calm, tidy, honest; reference feel: a quiet study desk, editorial and airy, the timer numerals as the typographic hero.
 Copy is 해요체, with no exaggeration and no scolding ("폰 중독 탈출!" is out).
@@ -28,8 +29,8 @@ Everything is left-aligned except the final CTA, which is short and centered.
 
 Sections:
 
-1. Header: `AppIcon` + "온:공" wordmark, anchor links 작동 방식 · 기능 · 기록 · 개인정보 · 문의 in the order of the sections (hidden under `md`; the CTA stays), `Button` "출시 알림 받기".
-2. Hero: `AppIcon` 64px above the two-line h1 "공부할 땐, / 온전히 공부만.", lead copy, `Button` (mailto) + underlined text link "어떻게 작동하나요", a disabled "App Store · 곧 출시" `Badge`-like element (text only, not Apple's badge). Right: `PhoneFrame` with the full-screen timer (remaining time large, ring + dot progress, "쉬기" and "집중 종료") and the caption "화면 예시 · 실제 앱과 다를 수 있어요".
+1. Header: `AppIcon` + "온:공" wordmark, anchor links 작동 방식 · 기능 · 기록 · 개인정보 · 문의 in the order of the sections (hidden under `md`; the CTA stays), `Button` "앱 받기" (the App Store link; "출시 알림 받기" until 2026-12-01).
+2. Hero: `AppIcon` 64px above the two-line h1 "공부할 땐, / 온전히 공부만.", lead copy, `Button` (App Store link) + underlined text link "어떻게 작동하나요", and a muted line "iOS 17 이상 · iPhone 전용 · 매일 제한은 무료" (the disabled "App Store · 곧 출시" element was removed on 2026-12-01). Right: `PhoneFrame` with the full-screen timer (remaining time large, ring + dot progress, "쉬기" and "집중 종료") and the caption "화면 예시 · 실제 앱과 다를 수 있어요".
 3. Promise strip: three short lines with icons ("내가 고른 앱과 웹사이트만 · 계정 없이 · 고른 앱과 사용량은 iPhone에만"; from 1.1.0 crash and problem reports leave the device).
 4. How it works: three steps, each with a static illustration card (permission, chosen apps and websites, the 25–50 minute lengths), a horizontal row on `md`.
 5. Features ×3, alternating: 짧게 쉬기 (break waiting screen), 매일 제한 (daily schedule with lunch window), 집중 모드와 함께 (iOS Focus "공부" on). Each has the feature name as a label, a two-line benefit headline, the body, a one-line note, and a small `PhoneFrame` (`FeatureRow`). 오늘의 기록 was removed on 2026-12-01: 1.1.0 replaced today's history sheet with the 순공 calendar.
@@ -38,13 +39,13 @@ Sections:
 7. FAQ: `Accordion`, seven questions; two were added on 2026-12-01: "무료인가요?" (the trial and the one-time unlock) first, so the price is not found after the pitch only, and the problem report last. The Records lead also names the trial and the unlock.
 
 Section headings (how it works, features, privacy, FAQ) are a small label that matches the navigation link, then a headline, then a lead sentence (`SectionHeading`).
-Revised on 2026-11-02 after comparing with a v0.dev build of the same prompt: the headlines, feature notes, promise strip, step illustrations, hero line break and caption, footer wordmark, and the flat offset phone shadow (`--phone-shadow`) came from that comparison. The v0 feature cards were not adopted because they show controls the app does not have (a weekday picker). 8. Final CTA: `AppIcon`, "출시되면 가장 먼저 알려 드릴게요.", `Button`. 9. Footer: `AppIcon` + "온:공" + "나의 하루에, 온전히.", donminzzi lab, 온음(WarmWake) link, 개인정보처리방침 (`/privacy`), contact email, © donminzzi lab.
+Revised on 2026-11-02 after comparing with a v0.dev build of the same prompt: the headlines, feature notes, promise strip, step illustrations, hero line break and caption, footer wordmark, and the flat offset phone shadow (`--phone-shadow`) came from that comparison. The v0 feature cards were not adopted because they show controls the app does not have (a weekday picker). 8. Final CTA: `AppIcon`, "오늘의 집중부터 시작해요." (until 2026-12-01 "출시되면 가장 먼저 알려 드릴게요."), the free everyday layer and the trial in one line, `Button`. 9. Footer: `AppIcon` + "온:공" + "나의 하루에, 온전히.", donminzzi lab, 온음(WarmWake) link, 개인정보처리방침 (`/privacy`), contact email, © donminzzi lab.
 
 Phone screens: the screen subtree is wrapped in `.dark` so it always renders navy + cream + dark amber, like the icon, in both page themes.
 `PhoneFrame` takes either `src` (a future 1179×2556 screenshot, `aspect-[1179/2556]`) or children (the reconstructed UI), so a real screenshot can replace the mock later.
 Mock strings follow the shipped app (`focus-study/App/FocusView.swift`, `TodayHistoryView.swift`), except the hero buttons, which use the requested "쉬기" / "집중 종료".
 
-States: the page has no data regions. The App Store badge has one state, disabled "곧 출시".
+States: the page has no data regions.
 Copy language: ko.
 
 Assets and decisions to confirm:

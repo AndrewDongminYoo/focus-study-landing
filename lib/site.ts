@@ -3,7 +3,9 @@ import { join } from "node:path"
 
 export const SITE_URL = "https://focus.donminzzi.kr"
 export const CONTACT_EMAIL = "ydm2790@gmail.com"
-export const NOTIFY_HREF = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("온:공 출시 알림 신청")}`
+// The Korea storefront: the app is sold in Korea only, so a link to another
+// storefront can show that the app is unavailable there.
+export const APP_STORE_HREF = "https://apps.apple.com/kr/app/id6837627720"
 export const SIBLING_APP = {
   name: "온음(WarmWake)",
   href: "https://warmwake.donminzzi.kr",
