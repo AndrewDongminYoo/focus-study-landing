@@ -1,8 +1,21 @@
-import { BookOpen, ChartBar, ChevronLeft, ChevronRight } from "lucide-react"
+import {
+  BookOpen,
+  Calendar,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
+  Music,
+  Share,
+} from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { FocusRing } from "@/components/brand/focus-ring"
-import { EVERYDAY_MOCK, TODAY_SESSIONS } from "@/lib/landing-data"
+import {
+  CALENDAR_MOCK,
+  EVERYDAY_MOCK,
+  REVIEW_MOCK,
+  WIDGET_MOCK,
+} from "@/lib/landing-data"
 import { cn } from "@/lib/utils"
 
 // Simplified reconstructions of the app's screens, rendered inside PhoneFrame.
@@ -122,40 +135,260 @@ export function FocusModeScreen() {
   )
 }
 
-export function TodayScreen() {
+// The app's texts: SessionMonth.totalText ("2시간 30분", "25분") and
+// SessionMonth.cellText ("2:30") in focus-study/App/SessionRecord.swift.
+function totalText(minutes: number) {
+  return minutes < 60
+    ? `${minutes}분`
+    : `${Math.floor(minutes / 60)}시간 ${minutes % 60}분`
+}
+function cellText(minutes: number) {
+  return `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, "0")}`
+}
+
+const WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"] as const
+
+export function CalendarScreen() {
+  const m = CALENDAR_MOCK
+  const recorded = Object.keys(m.minutes).map(Number)
+  const total = recorded.reduce((sum, day) => sum + m.minutes[day], 0)
+  let streak = 0
+  while (m.minutes[m.today - streak]) streak += 1
+  const cells: (number | null)[] = [
+    ...Array<null>(m.firstWeekday).fill(null),
+    ...Array.from({ length: m.days }, (_, i) => i + 1),
+  ]
+  return (
+    <div className="flex flex-1 flex-col gap-3 px-2 pt-1">
+      {/* The sheet's subtitle is left out: the section heading beside it says
+          the same words. */}
+      <SheetHeader title="순공시간" />
+      <div className="flex items-start justify-between rounded-xl bg-card px-3 py-2.5">
+        <span className="flex flex-col gap-0.5">
+          <span className="text-xs text-muted-foreground">
+            {m.month}월 누적 순공시간
+          </span>
+          <span className="text-base font-semibold tabular-nums">
+            {totalText(total)}
+          </span>
+        </span>
+        <span className="flex flex-col items-end gap-0.5">
+          <span className="text-xs text-muted-foreground">기록한 날</span>
+          <span className="text-sm font-semibold tabular-nums">
+            {recorded.length}일
+          </span>
+          <span className="text-xs text-muted-foreground tabular-nums">
+            연속 집중 {streak}일
+          </span>
+        </span>
+      </div>
+      <div className="flex flex-col gap-2 rounded-xl bg-card py-2.5">
+        <div className="flex items-center justify-between px-2">
+          <span className="text-sm font-semibold tabular-nums">
+            {m.year}년 {m.month}월
+          </span>
+          <span className="flex items-center gap-2 text-xs text-primary">
+            <ChevronLeft className="size-3.5" />
+            <span>오늘</span>
+            <ChevronRight className="size-3.5 text-muted-foreground" />
+          </span>
+        </div>
+        <div className="grid grid-cols-7 text-center text-xs text-muted-foreground">
+          {WEEKDAYS.map((w) => (
+            <span key={w}>{w}</span>
+          ))}
+        </div>
+        <div className="grid grid-cols-7 gap-y-1 text-center">
+          {cells.map((day, i) => {
+            if (day === null) return <span key={`blank-${i}`} />
+            const minutes = m.minutes[day]
+            const future = day > m.today
+            const selected = day === m.selected
+            return (
+              <span
+                key={day}
+                className={cn(
+                  "flex flex-col items-center rounded-md py-0.5 tabular-nums",
+                  selected && "bg-primary text-primary-foreground"
+                )}
+              >
+                <span
+                  className={cn(
+                    "text-xs font-medium",
+                    future && "text-muted-foreground"
+                  )}
+                >
+                  {day}
+                </span>
+                <span
+                  className={cn(
+                    "text-xs",
+                    !selected &&
+                      (minutes ? "text-primary" : "text-muted-foreground")
+                  )}
+                >
+                  {future ? " " : minutes ? cellText(minutes) : "—"}
+                </span>
+              </span>
+            )
+          })}
+        </div>
+      </div>
+    </div>
+  )
+}
+
+// Generic system apps beside the widgets, so the home screen does not read as
+// a loading skeleton; no third-party app is shown.
+const HOME_APPS = [
+  { icon: Calendar, name: "캘린더" },
+  { icon: Camera, name: "카메라" },
+  { icon: Music, name: "음악" },
+] as const
+
+function SheetHeader({ title }: { title: string }) {
+  return (
+    <div className="relative flex items-center justify-center py-1">
+      <span className="text-sm font-semibold">{title}</span>
+      <span className="absolute right-0 flex items-center gap-2 text-xs text-primary">
+        <Share className="size-3.5" />
+        닫기
+      </span>
+    </div>
+  )
+}
+
+export function ReviewScreen() {
+  const r = REVIEW_MOCK
   return (
     <div className="flex flex-1 flex-col gap-3 px-3 pt-1">
-      <div className="flex items-center justify-between px-1 py-1">
-        <span className="w-8" />
-        <span className="text-xs font-semibold">오늘의 기록</span>
-        <span className="w-8 text-right text-xs text-primary">닫기</span>
-      </div>
-      <MockSection header="오늘의 세션">
-        {TODAY_SESSIONS.map((s) => (
-          <div
-            key={s.time}
-            className="flex items-center justify-between px-3 py-2"
-          >
-            <span className="flex flex-col">
-              <span className="text-xs tabular-nums">{s.time}</span>
-              <span className="text-xs text-muted-foreground">{s.reason}</span>
+      <SheetHeader title="이번 주 회고" />
+      <div className="flex flex-col gap-1.5 rounded-xl bg-card px-3 py-2.5">
+        <span className="text-xs font-medium text-primary">이번 주 한 일</span>
+        <span className="text-sm leading-snug font-semibold text-balance">
+          {r.sentence}
+        </span>
+        <span className="text-xs text-muted-foreground tabular-nums">
+          집중한 시간 {totalText(r.totalMinutes)}
+        </span>
+        <div className="mt-1 grid grid-cols-7 gap-1 text-center">
+          {r.days.map((d) => (
+            <span key={d.name} className="flex flex-col gap-1">
+              <span
+                className={cn(
+                  "h-7 rounded-sm",
+                  d.recorded ? "bg-primary" : "bg-foreground/15"
+                )}
+              />
+              <span className="text-xs text-muted-foreground">{d.name}</span>
             </span>
-            {s.duration ? (
-              <span className="text-xs tabular-nums">{s.duration}</span>
-            ) : null}
-          </div>
-        ))}
-      </MockSection>
-      <MockSection>
-        <div className="flex items-center gap-2 px-3 py-2 text-xs">
-          <ChartBar className="size-3.5 text-primary" />
-          <span className="flex-1">오늘의 사용 보고서</span>
-          <ChevronRight className="size-3 text-muted-foreground" />
+          ))}
         </div>
-      </MockSection>
-      <p className="px-3 text-xs leading-relaxed text-muted-foreground">
-        집중 기록과 별도로 기기 사용 시간을 볼 수 있어요.
-      </p>
+      </div>
+      <div className="flex flex-col gap-1 rounded-xl bg-card px-3 py-2.5">
+        <span className="text-xs font-medium text-primary">
+          다시 꺼내 볼 순간
+        </span>
+        <span className="text-xs leading-relaxed text-pretty">{r.moment}</span>
+      </div>
+      <div className="flex flex-col gap-1.5 rounded-xl bg-secondary px-3 py-3">
+        <span className="text-sm font-semibold">다음 주의 나에게</span>
+        <span className="text-xs text-muted-foreground">
+          다음엔 어디서 다시 시작할까요?
+        </span>
+        <span className="mt-1 rounded-lg bg-foreground/10 px-2.5 py-2 text-xs">
+          {r.note}
+        </span>
+      </div>
+    </div>
+  )
+}
+
+export function HomeWidgetsScreen() {
+  const { today, plan } = WIDGET_MOCK
+  const span = plan.spans.reduce((sum, s) => sum + s.minutes, 0)
+  return (
+    <div className="flex flex-1 flex-col gap-4 px-4 pt-5">
+      <div className="grid grid-cols-2 gap-4">
+        <div className="flex aspect-square flex-col rounded-2xl bg-card p-2.5">
+          <span className="text-xs font-medium">오늘 집중</span>
+          <div className="flex flex-1 items-center justify-center">
+            <FocusRing remaining={1} className="w-16">
+              {today.lines.map((line) => (
+                <span
+                  key={line}
+                  className="text-xs leading-tight font-semibold tabular-nums"
+                >
+                  {line}
+                </span>
+              ))}
+            </FocusRing>
+          </div>
+          <span className="mt-1 text-center text-xs font-semibold tabular-nums">
+            {today.count}회
+          </span>
+        </div>
+        <div className="grid grid-cols-2 gap-3 self-start">
+          <span className="flex flex-col items-center gap-1">
+            <AppIcon size={32} />
+            <span className="text-xs">온:공</span>
+          </span>
+          {HOME_APPS.map(({ icon: Icon, name }) => (
+            <span key={name} className="flex flex-col items-center gap-1">
+              <span className="flex size-8 items-center justify-center rounded-lg bg-foreground/10">
+                <Icon className="size-4 text-muted-foreground" />
+              </span>
+              <span className="text-xs text-muted-foreground">{name}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-col gap-2 rounded-2xl bg-card p-3">
+        <div className="flex items-baseline justify-between">
+          <span className="text-xs font-semibold">오늘의 제한 계획</span>
+          <span className="text-xs text-muted-foreground">{plan.days}</span>
+        </div>
+        <div className="relative flex h-2 overflow-hidden rounded-full">
+          {plan.spans.map((s, i) => (
+            <span
+              key={i}
+              className={s.restricted ? "bg-primary" : "bg-foreground/15"}
+              style={{ width: `${(s.minutes / span) * 100}%` }} // design-lint-ignore geometry, no color
+            />
+          ))}
+          <span
+            className="absolute inset-y-0 w-0.5 bg-foreground"
+            style={{ left: `${(plan.now / span) * 100}%` }} // design-lint-ignore geometry, no color
+          />
+        </div>
+        <div className="flex justify-between text-xs text-muted-foreground tabular-nums">
+          <span>{plan.rangeStart}</span>
+          <span>{plan.rangeEnd}</span>
+        </div>
+        <div className="flex flex-col divide-y divide-border">
+          {[plan.left, plan.right].map((b, i) => (
+            <span
+              key={b.label}
+              className={cn("flex flex-col gap-0.5", i === 1 && "pt-2")}
+            >
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {b.label}
+              </span>
+              <span
+                className={cn(
+                  "text-sm font-semibold tabular-nums",
+                  i === 0 && "text-primary"
+                )}
+              >
+                {b.value}
+              </span>
+              <span className="text-xs text-muted-foreground tabular-nums">
+                {b.detail}
+              </span>
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
