@@ -1,11 +1,12 @@
-import { FeatureRow } from "@/components/landing/feature-row"
+import { PhoneFrame } from "@/components/landing/phone-frame"
 import {
   CalendarScreen,
   HomeWidgetsScreen,
   ReviewScreen,
 } from "@/components/landing/phone-screens"
 import { SectionHeading } from "@/components/landing/section-heading"
-import { RECORDS, type RecordKey } from "@/lib/landing-data"
+import { RECORDS, type Feature, type RecordKey } from "@/lib/landing-data"
+import { cn } from "@/lib/utils"
 
 const SCREENS: Record<RecordKey, { label: string; screen: React.ReactNode }> = {
   calendar: {
@@ -25,7 +26,47 @@ const SCREENS: Record<RecordKey, { label: string; screen: React.ReactNode }> = {
   },
 }
 
+// One record as a tile: the copy, and a phone that runs off the tile's bottom
+// edge. The wide tile puts the copy beside the phone from md up.
+function RecordTile({
+  feature,
+  wide = false,
+}: {
+  feature: Feature<RecordKey>
+  wide?: boolean
+}) {
+  return (
+    <article
+      className={cn(
+        "flex flex-col gap-8 overflow-hidden rounded-3xl bg-secondary px-6 pt-8 md:px-10 md:pt-10",
+        wide && "md:col-span-2 md:grid md:grid-cols-2 md:gap-16"
+      )}
+    >
+      <div className={cn("flex flex-col gap-4", wide && "md:self-center")}>
+        <p className="text-sm font-medium text-muted-foreground">
+          {feature.label}
+        </p>
+        <h3 className="text-2xl font-semibold tracking-tight md:text-3xl">
+          {feature.headline[0]}
+          <br />
+          {feature.headline[1]}
+        </h3>
+        <p className="max-w-prose text-base leading-relaxed text-pretty">
+          {feature.body}
+        </p>
+        <p className="text-sm text-muted-foreground">{feature.note}</p>
+      </div>
+      <div className="flex h-124 justify-center">
+        <PhoneFrame label={SCREENS[feature.key].label} className="w-60">
+          {SCREENS[feature.key].screen}
+        </PhoneFrame>
+      </div>
+    </article>
+  )
+}
+
 export function Records() {
+  const [first, ...rest] = RECORDS
   return (
     <section
       id="records"
@@ -40,20 +81,10 @@ export function Records() {
         <p>점수나 비교 대신, 내가 마친 집중을 차곡차곡 쌓아요.</p>
         <p>순공 캘린더와 주간 회고는 3일 무료 체험 뒤 평생권으로 계속 써요.</p>
       </SectionHeading>
-      <div className="flex flex-col gap-16 md:gap-24">
-        {RECORDS.map((f, i) => (
-          <FeatureRow
-            key={f.key}
-            feature={f}
-            // Continue the alternation of the features section above, whose
-            // last row has its phone on the right.
-            index={i + 1}
-            screenLabel={SCREENS[f.key].label}
-            screen={SCREENS[f.key].screen}
-            // The review's last card is its most important one, so its
-            // screen is shown whole instead of cropped at the tile edge.
-            cropped={f.key !== "review"}
-          />
+      <div className="grid gap-6 md:grid-cols-2">
+        <RecordTile feature={first} wide />
+        {rest.map((f) => (
+          <RecordTile key={f.key} feature={f} />
         ))}
       </div>
     </section>
