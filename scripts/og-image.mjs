@@ -59,7 +59,7 @@ h1 { font-size: 78px; font-weight: 650; line-height: 1.18; letter-spacing: -2px;
   <div class="copy">
     <div class="mark">온:공</div>
     <h1>공부할 땐,<br>온전히 공부만.</h1>
-    <div class="sub">iPhone 집중 타이머 · 곧 출시</div>
+    <div class="sub">iPhone 집중 타이머 · App Store</div>
   </div>
   <div class="ring">${RING}<div class="time">18:45</div></div>
 </div>

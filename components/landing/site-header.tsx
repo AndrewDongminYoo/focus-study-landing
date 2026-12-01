@@ -1,10 +1,10 @@
 import Link from "next/link"
-import { Bell } from "lucide-react"
+import { Download } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { Button } from "@/components/ui/button"
 import { NAV_LINKS } from "@/lib/landing-data"
-import { NOTIFY_HREF } from "@/lib/site"
+import { APP_STORE_HREF } from "@/lib/site"
 
 export function SiteHeader() {
   return (
@@ -32,9 +32,8 @@ export function SiteHeader() {
           </ul>
         </nav>
         <Button asChild size="lg" className="px-4">
-          <a href={NOTIFY_HREF}>
-            <Bell />
-            출시 알림 받기
+          <a href={APP_STORE_HREF}>
+            <Download />앱 받기
           </a>
         </Button>
       </div>
