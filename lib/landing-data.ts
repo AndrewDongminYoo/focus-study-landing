@@ -8,10 +8,11 @@ import {
   UserX,
 } from "lucide-react"
 
+// In the order of the sections on the page.
 export const NAV_LINKS = [
+  { href: "#how-it-works", label: "작동 방식" },
   { href: "#features", label: "기능" },
   { href: "#records", label: "기록" },
-  { href: "#how-it-works", label: "작동 방식" },
   { href: "#privacy", label: "개인정보" },
   { href: "#contact", label: "문의" },
 ] as const
