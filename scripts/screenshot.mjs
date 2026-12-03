@@ -59,11 +59,18 @@ for (const route of routes) {
           })
         })
         const loaded = await img.evaluate(async (element) => {
+          let timeout
           try {
-            await element.decode()
-            return element.naturalWidth > 0
+            return await Promise.race([
+              element.decode().then(() => element.naturalWidth > 0),
+              new Promise((resolve) => {
+                timeout = setTimeout(() => resolve(false), 5000)
+              }),
+            ])
           } catch {
             return false
+          } finally {
+            clearTimeout(timeout)
           }
         })
         if (!loaded)
