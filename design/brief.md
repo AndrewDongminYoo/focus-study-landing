@@ -1,5 +1,12 @@
 # 온:공 landing page
 
+## Official App Store badge — 2026-12-03
+
+Replace the hero's custom download button with Apple's unmodified [white Korean SVG badge](https://tools.applemediaservices.com/api/badges/download-on-the-app-store/white/ko-kr?size=250x83), stored at `public/app-store-badge-ko.svg`.
+Follow the [App Store marketing guidelines](https://developer.apple.com/app-store/marketing/guidelines/): one badge in the page layout, a 48px displayed height and 12px clear space on each side, without recoloring or animation in either theme.
+The header and final CTA use underlined text links to the same Korea storefront destination.
+This supersedes the custom `Button` and `Download` icon treatment recorded below.
+
 ## Release screenshots — 2026-12-03
 
 Replace the reconstructed phone screens with captures of the 1.1.0 app running in the iOS Simulator.

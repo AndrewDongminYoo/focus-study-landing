@@ -1,8 +1,8 @@
-import { ArrowDown, Download } from "lucide-react"
+import Image from "next/image"
+import { ArrowDown } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { PhoneFrame } from "@/components/landing/phone-frame"
-import { Button } from "@/components/ui/button"
 import { APP_STORE_HREF } from "@/lib/site"
 
 export function Hero() {
@@ -22,12 +22,19 @@ export function Hero() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
-          <Button asChild size="lg" className="h-12 px-6 text-base">
-            <a href={APP_STORE_HREF}>
-              <Download />
-              App Store에서 받기
-            </a>
-          </Button>
+          <a
+            href={APP_STORE_HREF}
+            className="inline-flex shrink-0 rounded-md p-3 outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            <Image
+              src="/app-store-badge-ko.svg"
+              alt="App Store에서 다운로드하기"
+              width={130}
+              height={40}
+              className="h-12 w-auto"
+              unoptimized
+            />
+          </a>
           <a
             href="#how-it-works"
             className="inline-flex items-center gap-1.5 rounded-md py-2 text-base font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
