@@ -1,5 +1,18 @@
 # 온:공 landing page
 
+## Release screenshots — 2026-12-03
+
+Replace the reconstructed phone screens with captures of the 1.1.0 app running in the iOS Simulator.
+Use the existing DEBUG fixtures for repeatable demonstration data, without real authorization, purchases or personal records.
+Keep the current page typography, palette, sections and responsive layout; preserve the app's own colors inside each capture.
+Store the captures under `public/screenshots/` and render them through `PhoneFrame` with descriptive alternative text.
+Use the app's connection guide for the Focus feature and the iOS widget gallery's real sample for the widget feature.
+Remove the hero's mock-screen disclaimer once its capture is in place.
+The App Store buttons already shipped in PR #18 and keep their Korea storefront destination.
+Verify the rendered page at 1440px and 390px in both color schemes, including image loading and screenshot proportions.
+
+## Original brief and amendments
+
 Audience & goal: Korean middle school, high school and university students whose study is interrupted by their phone.
 They must understand what the app blocks and what it does not block, and leave with the intent to be notified at launch (pre-release; the only action is a `mailto:` "출시 알림 받기").
 Revised on 2026-12-01, after the release of 1.0.0: the only action is a link to the Korea App Store page (`APP_STORE_HREF` in `lib/site.ts`): "App Store에서 받기" in the hero and the final CTA, "앱 받기" in the header, each a `Button` with a `Download` icon, not Apple's badge artwork.

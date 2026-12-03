@@ -1,17 +1,18 @@
 # 온:공 (Ongong) landing page
 
-The pre-launch website for 온:공, an iPhone focus timer for students: while a focus session runs, it locks the apps and websites the student chose.
+The website for 온:공, an iPhone focus timer for students: while a focus session runs, it locks the apps and websites the student chose.
 The site is in Korean and lives at [focus.donminzzi.kr](https://focus.donminzzi.kr).
-The app itself is developed in [AndrewDongminYoo/focus-study](https://github.com/AndrewDongminYoo/focus-study); it is not released yet, so the only call to action is a `mailto:` link that asks to be told at launch.
+The app itself is developed in [AndrewDongminYoo/focus-study](https://github.com/AndrewDongminYoo/focus-study).
+Download buttons link to its Korea App Store page through `APP_STORE_HREF` in `lib/site.ts`.
 
 ![The link-share card: navy background, the headline 공부할 땐, 온전히 공부만., and a cream timer ring with an amber dot](app/opengraph-image.png)
 
 ## Pages
 
-| Route      | What it shows                                                                                                                                     |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `/`        | Hero with a timer mock, a three-step "how it works", four features with small phone mocks, the privacy promises, an FAQ and the launch-notice CTA |
-| `/privacy` | The interim privacy notice, written from the app's data boundary; it gets an effective date at launch                                             |
+| Route      | What it shows                                                                                                                                    |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `/`        | Hero with an app capture, a three-step "how it works", features and records with screenshots, the privacy promises, an FAQ and App Store buttons |
+| `/privacy` | The interim privacy notice, written from the app's data boundary; it gets an effective date at launch                                            |
 
 ## Run it
 
@@ -37,11 +38,12 @@ The site is deployed on Vercel.
 
 | To change                                                           | Edit                                                                     |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Page copy: steps, features, privacy lines, FAQ, mock screen data    | `lib/landing-data.ts`                                                    |
+| Page copy: steps, features, records, privacy lines and FAQ          | `lib/landing-data.ts`                                                    |
 | Site URL, contact email, the sibling app link, the studio name      | `lib/site.ts`                                                            |
 | Colors and radius (light and dark)                                  | `app/tokens.css`, the only file with color values                        |
 | Sections                                                            | `components/landing/*`, composed in `app/page.tsx`                       |
-| The timer ring, the section mark and the app icon wrapper           | `components/brand/*`                                                     |
+| The section mark and the app icon wrapper                           | `components/brand/*`                                                     |
+| App screen captures                                                 | `public/screenshots/`                                                    |
 | The app icon (header, hero, final CTA, footer, favicon)             | `public/icon.png`                                                        |
 | The link-share card                                                 | the copy and colors at the top of `scripts/og-image.mjs`, then `pnpm og` |
 | The privacy notice                                                  | `app/privacy/page.tsx`                                                   |
@@ -53,15 +55,17 @@ The type is Pretendard Variable, self-hosted in `app/fonts/` under the SIL Open 
 
 The page promises things about an app that lives in another repository, so check the copy against it when either one changes.
 
-- Labels inside the phone mocks come from the app's own strings in `focus-study/App/*.swift`. The one exception is the hero's "쉬기" button, which the app calls "쉬는 시간 갖기".
+- Phone screens are captures of the app, not UI reconstructions; replace them when the corresponding app screens change.
 - Every line of `/privacy` traces to the "타깃과 데이터 경계" section of `focus-study/docs/specs/2026-10-26-focus-study-design.md`, and to a search of the app's sources that found no networking or analytics code (2026-11-02). Re-check both when the app's data boundary changes, and add the effective date at launch.
 - No user counts, ratings or improvement figures appear on the page: there are none yet.
 
-## Replacing the phone mocks with screenshots
+## App screenshots
 
-The phone screens are simplified UI reconstructions, captioned "화면 예시 · 실제 앱과 다를 수 있어요".
-When real screenshots exist, save them under `public/` at 1179×2556 and pass the path as `src` to `PhoneFrame` (`components/landing/phone-frame.tsx`); the mock children are then ignored.
-Remove the caption from `components/landing/hero.tsx` once the hero shows a real screen.
+The 1.1.0 screenshots in `public/screenshots/` are captured in the iOS Simulator with the app's DEBUG fixtures and synthetic records.
+The widgets image shows the system widget gallery and its built-in sample, rather than a fabricated home screen.
+Pass their paths as `src` to `PhoneFrame` (`components/landing/phone-frame.tsx`).
+Keep the original screen proportions and the app's own colors in both page themes.
+The feature captions and image alternative text must describe the actual screen shown.
 
 ## Working with Claude Code
 

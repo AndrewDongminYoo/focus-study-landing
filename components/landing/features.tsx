@@ -1,27 +1,22 @@
 import { FeatureRow } from "@/components/landing/feature-row"
-import {
-  BreakWaitScreen,
-  EverydayScreen,
-  FocusModeScreen,
-} from "@/components/landing/phone-screens"
 import { SectionHeading } from "@/components/landing/section-heading"
 import { FEATURES, type FeatureKey } from "@/lib/landing-data"
 
-const SCREENS: Record<FeatureKey, { label: string; screen: React.ReactNode }> =
-  {
-    break: {
-      label: "쉬는 시간 대기 화면 예시: 7초 뒤에 쉬는 시간이 시작돼요",
-      screen: <BreakWaitScreen />,
-    },
-    everyday: {
-      label: "매일 제한 설정 예시: 8시 30분부터 16시 30분까지, 점심시간 해제",
-      screen: <EverydayScreen />,
-    },
-    focusMode: {
-      label: "iOS 집중 모드 설정 예시: 공부 집중 모드에 온:공 필터 추가",
-      screen: <FocusModeScreen />,
-    },
-  }
+const SCREENS: Record<FeatureKey, { label: string; src: string }> = {
+  break: {
+    label: "쉬기 전 대기 화면: 남은 대기 시간과 집중으로 돌아가기 버튼",
+    src: "/screenshots/break-wait.png",
+  },
+  everyday: {
+    label:
+      "매일 제한 설정 화면: 제한 시간과 잠시 풀어 둘 시간을 보여 주는 일정",
+    src: "/screenshots/everyday.png",
+  },
+  focusMode: {
+    label: "온:공의 집중 모드 연결 안내 화면",
+    src: "/screenshots/focus-mode.png",
+  },
+}
 
 export function Features() {
   return (
@@ -44,7 +39,7 @@ export function Features() {
             feature={f}
             index={i}
             screenLabel={SCREENS[f.key].label}
-            screen={SCREENS[f.key].screen}
+            screenSrc={SCREENS[f.key].src}
             cropped={f.key !== "break"}
           />
         ))}

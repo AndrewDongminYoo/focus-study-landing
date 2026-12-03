@@ -1,28 +1,21 @@
 import { PhoneFrame } from "@/components/landing/phone-frame"
-import {
-  CalendarScreen,
-  HomeWidgetsScreen,
-  ReviewScreen,
-} from "@/components/landing/phone-screens"
 import { SectionHeading } from "@/components/landing/section-heading"
 import { RECORDS, type Feature, type RecordKey } from "@/lib/landing-data"
 import { cn } from "@/lib/utils"
 
-const SCREENS: Record<RecordKey, { label: string; screen: React.ReactNode }> = {
+const SCREENS: Record<RecordKey, { label: string; src: string }> = {
   calendar: {
-    label:
-      "순공 캘린더 예시: 11월 누적 순공시간과 날짜별 집중 시간, 24일을 고른 달력",
-    screen: <CalendarScreen />,
+    label: "순공 캘린더 화면: 이번 달 누적 순공시간과 날짜별 집중 기록",
+    src: "/screenshots/calendar.png",
   },
   review: {
     label:
-      "주간 회고 예시: 이번 주 닷새에 걸쳐 8번 집중했어요, 다음 주의 나에게 남긴 한마디",
-    screen: <ReviewScreen />,
+      "주간 회고 화면: 한 주 동안 마친 집중과 다음 주의 나에게 남기는 한마디",
+    src: "/screenshots/review.png",
   },
   widgets: {
-    label:
-      "홈 화면 위젯 예시: 오늘 집중 1시간 15분 2회, 오늘의 제한 계획에서 지금 제한 중이고 12시 20분부터 50분 해제",
-    screen: <HomeWidgetsScreen />,
+    label: "온:공 위젯 추가 화면: 오늘 집중 위젯의 시간과 횟수 미리보기",
+    src: "/screenshots/widgets.png",
   },
 }
 
@@ -57,9 +50,11 @@ function RecordTile({
         <p className="text-sm text-muted-foreground">{feature.note}</p>
       </div>
       <div className="flex h-124 justify-center">
-        <PhoneFrame label={SCREENS[feature.key].label} className="w-60">
-          {SCREENS[feature.key].screen}
-        </PhoneFrame>
+        <PhoneFrame
+          label={SCREENS[feature.key].label}
+          src={SCREENS[feature.key].src}
+          className="w-60"
+        />
       </div>
     </article>
   )

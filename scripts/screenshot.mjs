@@ -48,6 +48,33 @@ for (const route of routes) {
       await page.goto(BASE + route, { waitUntil: "networkidle" })
       await page.waitForTimeout(300)
 
+      // Trigger lazy loading before checking or capturing the whole page.
+      for (const img of await page.locator("img").all()) {
+        if (!(await img.isVisible())) continue
+        // Scroll the page only: scrolling a clipped phone tile changes its crop.
+        await img.evaluate((element) => {
+          window.scrollTo({
+            top: element.getBoundingClientRect().top + window.scrollY,
+            behavior: "instant",
+          })
+        })
+        const loaded = await img.evaluate(async (element) => {
+          try {
+            await element.decode()
+            return element.naturalWidth > 0
+          } catch {
+            return false
+          }
+        })
+        if (!loaded)
+          problems.push(
+            `image failed to load: ${await img.getAttribute("src")}`
+          )
+      }
+      await page.evaluate(() =>
+        window.scrollTo({ top: 0, behavior: "instant" })
+      )
+
       const layout = await page.evaluate(() => {
         const doc = document.documentElement
         const overflowX = doc.scrollWidth - window.innerWidth
