@@ -2,7 +2,6 @@ import { ArrowDown, Download } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
 import { PhoneFrame } from "@/components/landing/phone-frame"
-import { TimerScreen } from "@/components/landing/phone-screens"
 import { Button } from "@/components/ui/button"
 import { APP_STORE_HREF } from "@/lib/site"
 
@@ -42,12 +41,10 @@ export function Hero() {
         </p>
       </div>
       <PhoneFrame
-        label="온:공 집중 화면 예시: 남은 시간 18분 42초, 쉬기와 집중 종료 버튼"
-        caption="화면 예시 · 실제 앱과 다를 수 있어요"
+        label="온:공 집중 화면: 남은 시간을 보여 주는 다이얼과 쉬는 시간 갖기 버튼"
+        src="/screenshots/focus-timer.png"
         className="mx-auto w-64 md:w-72 lg:w-80"
-      >
-        <TimerScreen />
-      </PhoneFrame>
+      />
     </section>
   )
 }

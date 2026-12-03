@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils"
 type PhoneFrameProps = {
   /** Describes the screen for screen readers. Also the alt of a screenshot. */
   label: string
-  /** A real 1179×2556 screenshot. When set, it replaces the mock children. */
+  /** A real iPhone screenshot. When set, it replaces the mock children. */
   src?: string
   /** Visible note under the frame, in the page's own theme. */
   caption?: string
@@ -14,9 +14,8 @@ type PhoneFrameProps = {
   children?: React.ReactNode
 }
 
-// An iPhone frame. The screen always renders with the dark tokens (navy, cream
-// and dark-mode amber), the same pair as the app icon, in both page themes.
-// The offset shadow sits outside that scope so it follows the page theme.
+// An iPhone frame with a dark bezel; screenshots retain the app's own colors.
+// The offset shadow follows the page theme.
 export function PhoneFrame({
   label,
   src,
@@ -30,14 +29,14 @@ export function PhoneFrame({
     >
       <div className="w-full rounded-[2.75rem] shadow-(--phone-shadow)">
         <div className="dark rounded-[2.75rem] bg-card p-2 ring-2 ring-foreground/20">
-          <div className="relative aspect-[1179/2556] overflow-hidden rounded-[2.25rem] bg-background text-foreground">
+          <div className="relative aspect-[1206/2622] overflow-hidden rounded-[2.25rem] bg-background text-foreground">
             {src ? (
               <Image
                 src={src}
                 alt={label}
                 fill
                 sizes="(min-width: 768px) 320px, 256px"
-                className="object-cover"
+                className="object-contain"
               />
             ) : (
               <div

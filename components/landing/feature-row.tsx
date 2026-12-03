@@ -8,13 +8,13 @@ export function FeatureRow({
   feature,
   index,
   screenLabel,
-  screen,
+  screenSrc,
   cropped = true,
 }: {
   feature: Feature<string>
   index: number
   screenLabel: string
-  screen: React.ReactNode
+  screenSrc: string
   /** Screens whose content ends early are cropped at the tile edge. */
   cropped?: boolean
 }) {
@@ -42,9 +42,7 @@ export function FeatureRow({
           cropped ? "h-112 items-start overflow-hidden pt-10" : "py-10 md:py-12"
         )}
       >
-        <PhoneFrame label={screenLabel} className="w-60">
-          {screen}
-        </PhoneFrame>
+        <PhoneFrame label={screenLabel} src={screenSrc} className="w-60" />
       </div>
     </article>
   )
