@@ -1,8 +1,6 @@
 import Link from "next/link"
-import { Download } from "lucide-react"
 
 import { AppIcon } from "@/components/brand/app-icon"
-import { Button } from "@/components/ui/button"
 import { NAV_LINKS } from "@/lib/landing-data"
 import { APP_STORE_HREF } from "@/lib/site"
 
@@ -31,11 +29,12 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <Button asChild size="lg" className="px-4">
-          <a href={APP_STORE_HREF}>
-            <Download />앱 받기
-          </a>
-        </Button>
+        <a
+          href={APP_STORE_HREF}
+          className="shrink-0 rounded-md py-3 text-sm font-medium underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+        >
+          앱 받기
+        </a>
       </div>
     </header>
   )
