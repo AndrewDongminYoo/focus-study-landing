@@ -34,6 +34,7 @@ export const metadata: Metadata = {
     url: "/",
   },
   twitter: { card: "summary_large_image" },
+  other: { "gradecal-verify": "6b38ef1e66fcf2e2430c22bea27f476d" },
 }
 
 export default function RootLayout({
