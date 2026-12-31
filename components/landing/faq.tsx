@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/accordion"
 import { SectionHeading } from "@/components/landing/section-heading"
 import { FAQS } from "@/lib/landing-data"
-import { CONTACT_EMAIL } from "@/lib/site"
+import { CONTACT_EMAIL, PARTNER } from "@/lib/site"
 
 export function Faq() {
   return (
@@ -32,18 +32,34 @@ export function Faq() {
           로 보내 주세요.
         </p>
       </SectionHeading>
-      <Accordion type="single" collapsible className="border-t border-border">
-        {FAQS.map((f) => (
-          <AccordionItem key={f.question} value={f.question}>
-            <AccordionTrigger className="py-5 text-base">
-              {f.question}
-            </AccordionTrigger>
-            <AccordionContent className="pb-5 text-base leading-relaxed text-pretty text-muted-foreground">
-              {f.answer}
-            </AccordionContent>
-          </AccordionItem>
-        ))}
-      </Accordion>
+      <div className="flex flex-col gap-8">
+        <Accordion type="single" collapsible className="border-t border-border">
+          {FAQS.map((f) => (
+            <AccordionItem key={f.question} value={f.question}>
+              <AccordionTrigger className="py-5 text-base">
+                {f.question}
+              </AccordionTrigger>
+              <AccordionContent className="pb-5 text-base leading-relaxed text-pretty text-muted-foreground">
+                {f.answer}
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
+        <aside
+          aria-label="제휴 서비스"
+          className="flex flex-col gap-1 text-sm leading-relaxed text-muted-foreground"
+        >
+          <p>제휴 · 서로의 서비스를 소개하고 있어요</p>
+          <a
+            href={PARTNER.href}
+            rel="sponsored"
+            className="inline-flex min-h-10 w-fit items-center rounded-sm text-base text-foreground underline underline-offset-4 outline-none hover:decoration-2 focus-visible:ring-[3px] focus-visible:ring-ring/50"
+          >
+            {PARTNER.name}
+          </a>
+          <p className="text-pretty">{PARTNER.description}</p>
+        </aside>
+      </div>
     </section>
   )
 }
